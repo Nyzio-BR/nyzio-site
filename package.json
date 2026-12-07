@@ -1,0 +1,32 @@
+{
+  "dependencies": {
+    "@opennextjs/cloudflare": "^1.10.0",
+    "next": "^15.5.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "description": "Nyzio coming-soon site — Next.js (App Router) on Cloudflare Workers via OpenNext, with a D1-backed waitlist.",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.0.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "^5.9.0",
+    "wrangler": "^4.171.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "nyzio-site",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "build:worker": "opennextjs-cloudflare build",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./src/cloudflare-env.d.ts",
+    "deploy": "opennextjs-cloudflare deploy",
+    "dev": "next dev",
+    "lint": "next lint",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview"
+  },
+  "version": "2.0.0"
+}

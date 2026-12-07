@@ -1,0 +1,3 @@
+# Local development only. Never commit a real .dev.vars with a real token.
+# Copy to .dev.vars and set a strong token before running `npm run preview`.
+ADMIN_TOKEN=dev-token-change-me

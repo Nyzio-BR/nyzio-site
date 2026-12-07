@@ -1,1 +1,1 @@
-{"name": "nyzio", "compatibility_date": "2026-12-07", "assets": {"directory": "."}}
+{"assets":{"binding":"ASSETS","directory":"./.open-next/assets"},"compatibility_date":"2026-12-07","compatibility_flags":["nodejs_compat"],"d1_databases":[{"binding":"DB","database_id":"2521c82d-8562-4a0d-bc06-3b12d8af5ce4","database_name":"nyzio-waitlist","migrations_dir":"migrations"}],"main":".open-next/worker.js","name":"nyzio"}

@@ -220,7 +220,7 @@ export default function Home() {
       <header>
         <div className="wrap nav">
           <a className="brand" href="#top" aria-label="Nyzio">
-            <strong>NYZIO</strong>
+            <img className="brand-logo" src="/nyzio-logo-c.svg" alt="Nyzio" width={138} height={30} />
             <span>{t["brand.sub"]}</span>
           </a>
           <div className="nav-right">
@@ -599,7 +599,7 @@ export default function Home() {
           <div className="foot">
             <div>
               <a className="brand" href="#top" style={{ textDecoration: "none" }}>
-                <strong>NYZIO</strong>
+                <img className="brand-logo" src="/nyzio-logo-c.svg" alt="Nyzio" width={138} height={30} />
                 <span>{t["brand.sub2"]}</span>
               </a>
               <p>{t["foot.desc"]}</p>

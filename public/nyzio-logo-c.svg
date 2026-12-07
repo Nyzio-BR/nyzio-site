@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-label="Nyzio">
+  <!-- Direção C — Perímetro. Lockup horizontal, cor, fundo claro. -->
+  <!-- Anel com abertura no canto superior direito: a sua cloud, o seu perímetro. -->
+  <!-- O ponto verde é a conexão; o N dentro é o software que roda lá dentro. -->
+  <circle cx="24" cy="24" r="19" fill="none" stroke="#171a17" stroke-width="4" stroke-dasharray="107 12.4" transform="rotate(-45 24 24)"/>
+  <circle cx="37.4" cy="10.6" r="4.5" fill="#175e3a"/>
+  <text x="24" y="31" text-anchor="middle" font-family="Sora, 'Manrope', sans-serif" font-size="20" font-weight="700" fill="#171a17">N</text>
+  <text x="54" y="33" font-family="Sora, 'Manrope', sans-serif" font-size="32" font-weight="700" letter-spacing="-1" fill="#171a17">Nyzio</text>
+</svg>

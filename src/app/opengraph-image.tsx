@@ -20,8 +20,58 @@ export default async function Image() {
           fontFamily: "sans-serif",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28 }}>
-          <span style={{ fontWeight: 700, letterSpacing: -1 }}>NYZIO</span>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
+            {/* Logo C "Perímetro" redesenhado com divs: o renderizador de OG
+                não aceita SVG embutido. Anel + ponto verde + N + wordmark. */}
+            <div style={{ position: "relative", width: 48, height: 48, display: "flex" }}>
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  borderRadius: "50%",
+                  border: "4px solid #171a17",
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  top: -3,
+                  right: -3,
+                  width: 18,
+                  height: 18,
+                  backgroundColor: "#f6f4ee",
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  top: 1,
+                  right: 1,
+                  width: 9,
+                  height: 9,
+                  borderRadius: "50%",
+                  backgroundColor: "#175e3a",
+                }}
+              />
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 20,
+                  fontWeight: 700,
+                }}
+              >
+                N
+              </div>
+            </div>
+            <span style={{ fontSize: 32, fontWeight: 700, letterSpacing: -1 }}>
+              Nyzio
+            </span>
+          </div>
           <span style={{ fontSize: 22, color: "#6f786e" }}>nyzio.com.br</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

@@ -23,7 +23,7 @@ export default async function Image() {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             {/* Logo C "Perímetro" redesenhado com divs: o renderizador de OG
-                não aceita SVG embutido. Anel + ponto verde + N + wordmark. */}
+                não aceita SVG embutido. Anel + ponto laranja + N + wordmark. */}
             <div style={{ position: "relative", width: 48, height: 48, display: "flex" }}>
               <div
                 style={{
@@ -51,7 +51,7 @@ export default async function Image() {
                   width: 9,
                   height: 9,
                   borderRadius: "50%",
-                  backgroundColor: "#175e3a",
+                  backgroundColor: "#EA580C",
                 }}
               />
               <div
@@ -89,12 +89,12 @@ export default async function Image() {
             gap: 16,
             fontSize: 26,
             fontWeight: 700,
-            color: "#175e3a",
+            color: "#EA580C",
           }}
         >
           <span
             style={{
-              backgroundColor: "#175e3a",
+              backgroundColor: "#EA580C",
               color: "#ffffff",
               padding: "12px 24px",
               borderRadius: 10,

@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { Download } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 interface Entry {
   id: string;
@@ -73,80 +78,92 @@ export default function AdminClient() {
   }
 
   return (
-    <div className="admin-wrap">
-      <h1>Lista de espera — Nyzio</h1>
-      <p>
+    <div className="mx-auto w-full max-w-[1120px] px-5 py-12">
+      <h1 className="font-display text-[28px] font-semibold tracking-tight">Lista de espera — Nyzio</h1>
+      <p className="mt-2 max-w-[62ch] text-muted-foreground">
         Inscrições guardadas no banco D1. O token é o mesmo ADMIN_TOKEN configurado
         como secret no Worker. Ele não é guardado no navegador.
       </p>
-      <div className="field-row" style={{ alignItems: "end" }}>
-        <div className="field" style={{ marginBottom: 0 }}>
-          <label htmlFor="admin-token">Token de admin</label>
-          <input
-            id="admin-token"
-            type="password"
-            autoComplete="off"
-            value={token}
-            onChange={(e) => setToken(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") load();
-            }}
-            placeholder="Cole o ADMIN_TOKEN aqui"
-          />
-        </div>
-        <div>
-          <button className="btn" type="button" onClick={load} disabled={loading || !token}>
+
+      <Card className="mt-6 shadow-none">
+        <CardContent className="flex flex-wrap items-end gap-4 pt-6">
+          <div className="grid min-w-[260px] flex-1 gap-2">
+            <Label htmlFor="admin-token">Token de admin</Label>
+            <Input
+              id="admin-token"
+              type="password"
+              autoComplete="off"
+              value={token}
+              onChange={(e) => setToken(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") load();
+              }}
+              placeholder="Cole o ADMIN_TOKEN aqui"
+            />
+          </div>
+          <Button type="button" size="lg" onClick={load} disabled={loading || !token}>
             {loading ? "Carregando…" : "Ver inscrições"}
-          </button>
-        </div>
-      </div>
+          </Button>
+        </CardContent>
+      </Card>
+
       {error && (
-        <div className="form-msg show wl-error" role="alert" style={{ marginTop: 16 }}>
+        <div
+          className="mt-4 rounded-lg border border-destructive/50 bg-destructive/5 px-4 py-3 text-sm"
+          role="alert"
+        >
           {error}
         </div>
       )}
+
       {entries && (
-        <>
-          <p style={{ marginTop: 20 }}>
-            <strong>{entries.length}</strong>{" "}
-            {entries.length === 1 ? "inscrição" : "inscrições"} ·{" "}
-            {entries.filter((e) => e.project_type === "new").length} projeto novo ·{" "}
-            {entries.filter((e) => e.project_type === "existing").length} projeto
-            existente
-          </p>
-          <button className="btn" type="button" onClick={downloadCsv}>
-            Baixar CSV
-          </button>
-          <div style={{ overflowX: "auto" }}>
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Nome</th>
-                  <th>E-mail</th>
-                  <th>Empresa</th>
-                  <th>Projeto</th>
-                  <th>Idioma</th>
-                  <th>Data</th>
-                  <th>Descrição</th>
-                </tr>
-              </thead>
-              <tbody>
-                {entries.map((e) => (
-                  <tr key={e.id}>
-                    <td>{e.name}</td>
-                    <td>{e.email}</td>
-                    <td>{e.company}</td>
-                    <td>{e.project_type === "new" ? "Novo" : "Existente"}</td>
-                    <td>{e.language}</td>
-                    <td>{new Date(e.created_at).toLocaleString("pt-BR")}</td>
-                    <td>{e.description || "—"}</td>
+        <Card className="mt-6 shadow-none">
+          <CardHeader className="flex flex-wrap items-center justify-between gap-3">
+            <CardTitle className="text-base font-normal">
+              <strong className="font-display text-lg">{entries.length}</strong>{" "}
+              {entries.length === 1 ? "inscrição" : "inscrições"} ·{" "}
+              {entries.filter((e) => e.project_type === "new").length} projeto novo ·{" "}
+              {entries.filter((e) => e.project_type === "existing").length} projeto
+              existente
+            </CardTitle>
+            <Button type="button" variant="outline" onClick={downloadCsv}>
+              <Download />
+              Baixar CSV
+            </Button>
+          </CardHeader>
+          <CardContent>
+            <div className="overflow-x-auto">
+              <table className="w-full border-collapse text-sm">
+                <thead>
+                  <tr>
+                    {["Nome", "E-mail", "Empresa", "Projeto", "Idioma", "Data", "Descrição"].map((h) => (
+                      <th
+                        key={h}
+                        className="border-b px-2 py-2.5 text-left align-top font-mono text-[11.5px] uppercase tracking-[0.05em] text-muted-foreground"
+                      >
+                        {h}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          {entries.length === 0 && <p>Nenhuma inscrição ainda.</p>}
-        </>
+                </thead>
+                <tbody>
+                  {entries.map((e) => (
+                    <tr key={e.id}>
+                      <td className="border-b px-2 py-2.5 align-top [overflow-wrap:anywhere]">{e.name}</td>
+                      <td className="border-b px-2 py-2.5 align-top [overflow-wrap:anywhere]">{e.email}</td>
+                      <td className="border-b px-2 py-2.5 align-top [overflow-wrap:anywhere]">{e.company}</td>
+                      <td className="border-b px-2 py-2.5 align-top">{e.project_type === "new" ? "Novo" : "Existente"}</td>
+                      <td className="border-b px-2 py-2.5 align-top">{e.language}</td>
+                      <td className="border-b px-2 py-2.5 align-top">{new Date(e.created_at).toLocaleString("pt-BR")}</td>
+                      <td className="border-b px-2 py-2.5 align-top [overflow-wrap:anywhere]">{e.description || "—"}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {entries.length === 0 && <p className="pt-4 text-muted-foreground">Nenhuma inscrição ainda.</p>}
+          </CardContent>
+        </Card>
       )}
     </div>
   );
